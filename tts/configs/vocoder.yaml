@@ -1,0 +1,31 @@
+# tts/configs/vocoder.yaml
+
+audio:
+  sample_rate: 22050
+  n_fft: 1024
+  win_length: 1024
+  hop_length: 256
+  n_mels: 80
+  f_min: 0.0
+  f_max: 8000.0
+
+data:
+  train_metadata: "tts/data/ljspeech/metadata_train.csv"
+  wavs_dir: "tts/data/ljspeech/wavs"
+  segment_length: 8192        # ~0.37s at 22050Hz; standard HiFi-GAN training segment length
+
+training:
+  output_dir: "tts/checkpoints/vocoder"
+  num_epochs: 1000            # HiFi-GAN-style vocoders typically need hundreds of thousands of steps
+  batch_size: 16
+  learning_rate: 2.0e-4
+  fm_loss_weight: 2.0
+  mel_loss_weight: 45.0       # mel-reconstruction term dominates, matching HiFi-GAN paper's weighting
+  save_every_n_steps: 5000
+  logging_every_n_steps: 50
+  seed: 42
+
+logging:
+  use_wandb: false
+  log_dir: "tts/logs"
+  run_name: "hifigan-style-vocoder-ljspeech"

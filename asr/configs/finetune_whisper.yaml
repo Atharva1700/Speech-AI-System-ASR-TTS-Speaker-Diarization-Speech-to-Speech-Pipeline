@@ -1,0 +1,52 @@
+# asr/configs/finetune_whisper.yaml
+# Fine-tuning config for Whisper on domain-specific accented speech.
+
+model:
+  base_model: "openai/whisper-small"   # swap to whisper-base/medium/large-v3 depending on compute budget
+  language: "en"
+  task: "transcribe"
+  use_lora: true                       # LoRA fine-tuning is strongly recommended over full FT for <100h datasets
+  lora:
+    r: 32
+    alpha: 64
+    dropout: 0.05
+    target_modules: ["q_proj", "v_proj", "k_proj", "out_proj", "fc1", "fc2"]
+
+data:
+  train_manifest: "asr/data/manifests/train.jsonl"
+  val_manifest: "asr/data/manifests/val.jsonl"
+  test_manifest: "asr/data/manifests/test.jsonl"
+  audio_root: "asr/data/clips"
+  max_duration: 30.0
+  min_duration: 0.5
+
+training:
+  output_dir: "asr/checkpoints/whisper-finetuned"
+  num_epochs: 10
+  batch_size: 8
+  eval_batch_size: 8
+  grad_accumulation_steps: 4
+  learning_rate: 1.0e-4
+  warmup_steps: 500
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  fp16: true
+  eval_every_n_steps: 500
+  save_every_n_steps: 500
+  logging_every_n_steps: 25
+  early_stopping_patience: 5           # in eval cycles, based on val WER
+  seed: 42
+
+decoding:
+  num_beams: 5
+  length_penalty: 1.0
+  no_repeat_ngram_size: 3
+
+logging:
+  use_wandb: false
+  log_dir: "asr/logs"
+  run_name: "whisper-small-accented-ft"
+
+baseline_comparison:
+  # Used by ablation script to report WER reduction vs. zero-shot base model
+  zero_shot_model: "openai/whisper-small"

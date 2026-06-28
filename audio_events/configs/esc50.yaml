@@ -1,0 +1,34 @@
+# audio_events/configs/esc50.yaml
+
+audio:
+  sample_rate: 44100      # ESC-50 native sample rate
+  n_fft: 2048
+  hop_length: 512
+  n_mels: 128
+
+model:
+  conv_channels: [64, 128, 256, 512]
+  dropout: 0.3
+
+data:
+  dataset_type: "esc50"
+  csv_path: "audio_events/data/esc50/meta/esc50.csv"
+  audio_dir: "audio_events/data/esc50/audio"
+  train_folds: [1, 2, 3, 4]    # ESC-50 standard 5-fold cross-validation; folds 1-4 train, fold 5 held out
+  val_folds: [5]
+  fixed_duration: 5.0           # ESC-50 clips are all exactly 5s
+
+training:
+  output_dir: "audio_events/checkpoints/esc50-cnn"
+  num_epochs: 100
+  batch_size: 32
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-4
+  max_grad_norm: 5.0
+  logging_every_n_steps: 20
+  seed: 42
+
+logging:
+  use_wandb: false
+  log_dir: "audio_events/logs"
+  run_name: "esc50-cnn-fold5-held-out"

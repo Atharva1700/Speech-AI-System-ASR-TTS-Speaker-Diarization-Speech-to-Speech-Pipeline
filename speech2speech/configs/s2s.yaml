@@ -1,0 +1,10 @@
+# speech2speech/configs/s2s.yaml
+
+pipeline:
+  asr_model: "openai/whisper-small"
+  asr_checkpoint: null              # set to this repo's fine-tuned ASR checkpoint path to use the domain-adapted model
+  mt_model: "facebook/nllb-200-distilled-600M"
+  source_lang: "eng_Latn"            # NLLB FLORES-200 codes -- see https://github.com/facebookresearch/flores/blob/main/flores200/README.md
+  target_lang: "spa_Latn"
+  tts_backend: "mms"                 # "mms" = facebook/mms-tts-<lang> pretrained fallback; "internal" = this repo's Tacotron2 (English only, needs trained checkpoints)
+  device: "cpu"                      # set "cuda" if available

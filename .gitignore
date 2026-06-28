@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and model artifacts (typically too large for git -- use Git LFS, DVC, or cloud storage)
+*/data/**/*.wav
+*/data/**/*.mp3
+*/data/**/*.flac
+*/checkpoints/
+*/logs/
+*.pt
+*.pth
+*.ckpt
+
+# Manifests/metadata are fine to keep (small, text-based), but raw audio dirs are not
+asr/data/clips/
+tts/data/ljspeech/wavs/
+diarization/data/*_audio/
+audio_events/data/esc50/audio/
+audio_events/data/audioset/
+
+# Eval outputs (regenerate, don't commit)
+*/eval_report.json
+pipeline_output/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Pytest
+.pytest_cache/
+
+# W&B
+wandb/

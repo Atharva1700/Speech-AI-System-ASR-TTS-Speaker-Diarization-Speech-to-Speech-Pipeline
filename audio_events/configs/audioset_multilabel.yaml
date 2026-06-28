@@ -1,0 +1,45 @@
+# audio_events/configs/audioset_multilabel.yaml
+
+audio:
+  sample_rate: 16000
+  n_fft: 1024
+  hop_length: 320
+  n_mels: 128
+
+model:
+  conv_channels: [64, 128, 256, 512]
+  dropout: 0.3
+
+data:
+  dataset_type: "audioset"
+  train_manifest: "audio_events/data/audioset/train_manifest.jsonl"
+  val_manifest: "audio_events/data/audioset/val_manifest.jsonl"
+  fixed_duration: 10.0
+  # Replace with your actual label vocabulary (AudioSet has 527 classes in its full ontology;
+  # use a relevant subset for a more tractable training run)
+  label_vocab:
+    - "Speech"
+    - "Music"
+    - "Vehicle"
+    - "Dog"
+    - "Alarm"
+    - "Door"
+    - "Footsteps"
+    - "Laughter"
+    - "Crying"
+    - "Silence"
+
+training:
+  output_dir: "audio_events/checkpoints/audioset-multilabel-cnn"
+  num_epochs: 50
+  batch_size: 24
+  learning_rate: 5.0e-4
+  weight_decay: 1.0e-4
+  max_grad_norm: 5.0
+  logging_every_n_steps: 20
+  seed: 42
+
+logging:
+  use_wandb: false
+  log_dir: "audio_events/logs"
+  run_name: "audioset-multilabel-cnn"

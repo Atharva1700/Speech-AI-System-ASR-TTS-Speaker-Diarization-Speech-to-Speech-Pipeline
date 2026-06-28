@@ -1,0 +1,15 @@
+# diarization/configs/diarization.yaml
+
+diarization:
+  segmentation_model: "pyannote/segmentation-3.0"
+  embedding_model: "pyannote/wespeaker-voxceleb-resnet34-LM"
+  min_speakers: 1
+  max_speakers: 10
+  clustering_threshold: 0.7
+  min_segment_duration: 0.5
+  window_size: 1.5
+  window_step: 0.75
+
+evaluation:
+  collar: 0.25          # standard DIHARD/VoxConverse forgiveness collar (seconds)
+  skip_overlap: false

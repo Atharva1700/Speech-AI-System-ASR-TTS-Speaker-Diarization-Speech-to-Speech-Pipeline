@@ -1,0 +1,43 @@
+# tts/configs/tacotron2.yaml
+
+audio:
+  sample_rate: 22050
+  n_fft: 1024
+  win_length: 1024
+  hop_length: 256
+  n_mels: 80
+  f_min: 0.0
+  f_max: 8000.0
+
+model:
+  use_phonemes: false        # set true once you `pip install g2p_en`; improves pronunciation consistency
+  embedding_dim: 512
+  encoder_lstm_hidden: 256
+  decoder_lstm_hidden: 1024
+  attention_dim: 128
+  max_decoder_steps: 1000
+  dropout: 0.5
+
+data:
+  train_metadata: "tts/data/ljspeech/metadata_train.csv"
+  val_metadata: "tts/data/ljspeech/metadata_val.csv"
+  wavs_dir: "tts/data/ljspeech/wavs"
+  max_text_len: 250
+  max_mel_frames: 1000
+
+training:
+  output_dir: "tts/checkpoints/tacotron2"
+  num_epochs: 500             # Tacotron2 typically needs many epochs on LJSpeech-scale data (~24h audio)
+  batch_size: 32
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-6
+  max_grad_norm: 1.0
+  eval_every_n_steps: 1000
+  save_every_n_steps: 2000
+  logging_every_n_steps: 50
+  seed: 42
+
+logging:
+  use_wandb: false
+  log_dir: "tts/logs"
+  run_name: "tacotron2-ljspeech"

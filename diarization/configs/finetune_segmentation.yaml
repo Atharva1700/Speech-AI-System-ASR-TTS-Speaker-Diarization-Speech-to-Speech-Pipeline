@@ -1,0 +1,25 @@
+# diarization/configs/finetune_segmentation.yaml
+
+model:
+  base_model: "pyannote/segmentation-3.0"
+  hf_token: null    # set via env var or here; required for gated pyannote model access
+
+data:
+  train_audio_dir: "diarization/data/train_audio"
+  train_rttm_dir: "diarization/data/train_rttm"
+  val_audio_dir: "diarization/data/val_audio"
+  val_rttm_dir: "diarization/data/val_rttm"
+  chunk_duration: 10.0
+
+training:
+  output_dir: "diarization/checkpoints/segmentation-finetuned"
+  num_epochs: 20
+  batch_size: 8
+  learning_rate: 1.0e-5    # small LR for fine-tuning a pretrained segmentation head
+  max_grad_norm: 1.0
+  logging_every_n_steps: 25
+  seed: 42
+
+logging:
+  log_dir: "diarization/logs"
+  run_name: "segmentation-finetune-custom-domain"
